@@ -18,7 +18,7 @@ class ObatExport implements FromCollection, WithHeadings, WithMapping, WithStyle
 
     public function headings(): array
     {
-        return ['No', 'Nama Obat', 'Kemasan', 'Harga'];
+        return ['No', 'Nama Obat', 'Kemasan', 'Stok', 'Harga'];
     }
 
     public function map($obat): array
@@ -29,6 +29,7 @@ class ObatExport implements FromCollection, WithHeadings, WithMapping, WithStyle
             $no,
             $obat->nama_obat,
             $obat->kemasan,
+            $obat->stok ?? 0,
             $obat->harga,
         ];
     }

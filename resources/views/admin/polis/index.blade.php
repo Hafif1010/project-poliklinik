@@ -6,11 +6,21 @@
             Data Poli
         </h2>
 
-        <a href="{{ route('polis.create') }}" class="btn bg-[#2d4499] hover:bg-[#1e2d6b] 
-                  text-white border-none rounded-lg px-5">
-            <i class="fas fa-plus"></i>
-            Tambah Poli
-        </a>
+        <div class="flex items-center gap-2">
+            <a href="{{ route('export.polis') }}" class="inline-flex items-center gap-2 px-4 py-2.5 bg-green-600 hover:bg-green-700 text-white rounded-xl text-sm font-semibold transition">
+                <i class="fas fa-file-excel text-sm"></i>
+                Export Excel
+            </a>
+            <a href="{{ route('export.polis.pdf') }}" class="inline-flex items-center gap-2 px-4 py-2.5 bg-red-600 hover:bg-red-700 text-white rounded-xl text-sm font-semibold transition">
+                <i class="fas fa-file-pdf text-sm"></i>
+                Export PDF
+            </a>
+            <a href="{{ route('polis.create') }}" class="btn bg-[#2d4499] hover:bg-[#1e2d6b] 
+                      text-white border-none rounded-lg px-5">
+                <i class="fas fa-plus"></i>
+                Tambah Poli
+            </a>
+        </div>
     </div>
 
     {{-- Alert Error --}}

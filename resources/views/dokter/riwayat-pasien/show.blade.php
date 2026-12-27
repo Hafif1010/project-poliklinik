@@ -2,15 +2,22 @@
 <x-layouts.app title="Detail Riwayat Pasien">
 
     {{-- Header --}}
-    <div class="flex items-center gap-3 mb-6">
-        <a href="{{ route('riwayat-pasien.index') }}" class="inline-flex items-center justify-center w-9 h-9 
-                  rounded-lg bg-slate-100 text-slate-500 
-                  hover:bg-slate-200 transition">
-            <i class="fas fa-arrow-left text-sm"></i>
+    <div class="flex items-center justify-between mb-6">
+        <div class="flex items-center gap-3">
+            <a href="{{ route('riwayat-pasien.index') }}" class="inline-flex items-center justify-center w-9 h-9 
+                      rounded-lg bg-slate-100 text-slate-500 
+                      hover:bg-slate-200 transition">
+                <i class="fas fa-arrow-left text-sm"></i>
+            </a>
+            <h2 class="text-2xl font-bold text-slate-800">
+                Detail Riwayat
+            </h2>
+        </div>
+
+        <a href="{{ route('export.riwayat-pasien.detail.pdf', $periksa->id) }}" class="inline-flex items-center gap-2 px-4 py-2.5 bg-red-600 hover:bg-red-700 text-white rounded-xl text-sm font-semibold transition">
+            <i class="fas fa-file-pdf text-sm"></i>
+            Export PDF
         </a>
-        <h2 class="text-2xl font-bold text-slate-800">
-            Detail Riwayat
-        </h2>
     </div>
 
     <div class="w-full flex flex-col gap-5">

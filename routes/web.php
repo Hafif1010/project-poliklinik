@@ -57,10 +57,17 @@ Route::middleware(['auth', 'role:admin'])->prefix('admin')->group(function () {
     Route::get('/pembayaran/{id}', [AdminPembayaranController::class, 'show'])->name('admin.pembayaran.show');
     Route::patch('/pembayaran/{id}/confirm', [AdminPembayaranController::class, 'confirm'])->name('admin.pembayaran.confirm');
 
-    // Export Excel (Admin)
+    // Export Excel & PDF (Admin)
     Route::get('/export/dokter', [ExportController::class, 'dokter'])->name('export.dokter');
+    Route::get('/export/dokter/pdf', [ExportController::class, 'dokterPdf'])->name('export.dokter.pdf');
     Route::get('/export/pasien', [ExportController::class, 'pasien'])->name('export.pasien');
+    Route::get('/export/pasien/pdf', [ExportController::class, 'pasienPdf'])->name('export.pasien.pdf');
     Route::get('/export/obat', [ExportController::class, 'obat'])->name('export.obat');
+    Route::get('/export/obat/pdf', [ExportController::class, 'obatPdf'])->name('export.obat.pdf');
+    Route::get('/export/polis', [ExportController::class, 'polis'])->name('export.polis');
+    Route::get('/export/polis/pdf', [ExportController::class, 'polisPdf'])->name('export.polis.pdf');
+    Route::get('/export/pembayaran', [ExportController::class, 'adminPembayaran'])->name('export.pembayaran');
+    Route::get('/export/pembayaran/pdf', [ExportController::class, 'adminPembayaranPdf'])->name('export.pembayaran.pdf');
 });
 
 // Dokter Routes
@@ -86,9 +93,14 @@ Route::middleware(['auth', 'role:dokter'])->prefix('dokter')->group(function () 
     Route::get('/riwayat-pasien/{id}', [RiwayatPasienController::class, 'show'])
         ->name('riwayat-pasien.show');
 
-    // Export Excel (Dokter)
+    // Export Excel & PDF (Dokter)
     Route::get('/export/jadwal-periksa', [ExportController::class, 'jadwalPeriksa'])->name('export.jadwal-periksa');
+    Route::get('/export/jadwal-periksa/pdf', [ExportController::class, 'jadwalPeriksaPdf'])->name('export.jadwal-periksa.pdf');
+    Route::get('/export/periksa-pasien', [ExportController::class, 'periksaPasien'])->name('export.periksa-pasien');
+    Route::get('/export/periksa-pasien/pdf', [ExportController::class, 'periksaPasienPdf'])->name('export.periksa-pasien.pdf');
     Route::get('/export/riwayat-pasien', [ExportController::class, 'riwayatPasien'])->name('export.riwayat-pasien');
+    Route::get('/export/riwayat-pasien/pdf', [ExportController::class, 'riwayatPasienPdf'])->name('export.riwayat-pasien.pdf');
+    Route::get('/export/riwayat-pasien/{id}/pdf', [ExportController::class, 'riwayatPasienDetailPdf'])->name('export.riwayat-pasien.detail.pdf');
 });
 
 // Pasien Routes
@@ -105,4 +117,11 @@ Route::middleware(['auth', 'role:pasien'])->prefix('pasien')->group(function () 
 
     Route::get('/pembayaran', [PasienPembayaranController::class, 'index'])->name('pasien.pembayaran.index');
     Route::post('/pembayaran/{id}/upload', [PasienPembayaranController::class, 'upload'])->name('pasien.pembayaran.upload');
+
+    // Export Excel & PDF (Pasien)
+    Route::get('/export/riwayat', [ExportController::class, 'pasienRiwayat'])->name('pasien.export.riwayat');
+    Route::get('/export/riwayat/pdf', [ExportController::class, 'pasienRiwayatPdf'])->name('pasien.export.riwayat.pdf');
+    Route::get('/export/riwayat/{id}/pdf', [ExportController::class, 'pasienRiwayatDetailPdf'])->name('pasien.export.riwayat.detail.pdf');
+    Route::get('/export/pembayaran', [ExportController::class, 'pasienPembayaran'])->name('pasien.export.pembayaran');
+    Route::get('/export/pembayaran/pdf', [ExportController::class, 'pasienPembayaranPdf'])->name('pasien.export.pembayaran.pdf');
 });

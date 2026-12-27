@@ -48,8 +48,10 @@
                     <label class="label font-semibold text-xs text-slate-600">Obat yang Diberikan</label>
                     <select name="obat[]" class="select select-bordered w-full rounded-lg" multiple required style="min-height: 150px">
                         @foreach($obats ?? [] as $obat)
-                            <option value="{{ $obat->id }}" {{ in_array($obat->id, old('obat', [])) ? 'selected' : '' }}>
-                                {{ $obat->nama_obat }} ({{ $obat->kemasan }}) — Rp {{ number_format($obat->harga, 0, ',', '.') }}
+                            <option value="{{ $obat->id }}"
+                                {{ in_array($obat->id, old('obat', [])) ? 'selected' : '' }}
+                                {{ ($obat->stok ?? 0) <= 0 ? 'disabled' : '' }}>
+                                {{ $obat->nama_obat }} ({{ $obat->kemasan }}) — Rp {{ number_format($obat->harga, 0, ',', '.') }} — Stok: {{ $obat->stok ?? 0 }}{{ ($obat->stok ?? 0) <= 0 ? ' [Habis]' : '' }}
                             </option>
                         @endforeach
                     </select>

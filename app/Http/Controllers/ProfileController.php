@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Http\Requests\ChangePasswordRequest;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Hash; // <-- Tambahkan ini
 
 class ProfileController extends Controller
 {
@@ -20,12 +21,10 @@ class ProfileController extends Controller
      */
     public function updatePassword(ChangePasswordRequest $request)
     {
-        // User model sudah memiliki cast 'hashed' pada kolom password,
-        // sehingga password otomatis di-hash saat disimpan tanpa perlu Hash::make()
         $user = Auth::user();
 
         $user->update([
-            'password' => $request->password,
+            'password' => Hash::make($request->password), // <-- Gunakan Hash::make() di sini
         ]);
 
         return back()->with('success', 'Password berhasil diubah!');

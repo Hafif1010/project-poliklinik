@@ -1,20 +1,38 @@
-<x-layouts.app title="Ganti Password">
+<x-layouts.app title="Profile & Ganti Password">
 
     <div class="max-w-2xl mx-auto">
 
         {{-- Page Header --}}
         <div class="mb-6">
-            <h1 class="text-2xl font-bold text-base-content">Ganti Password</h1>
-            <p class="text-sm text-base-content/60 mt-1">Perbarui password akun Anda untuk menjaga keamanan.</p>
+            <h1 class="text-2xl font-bold text-base-content">Profile & Ganti Password</h1>
+            <p class="text-sm text-base-content/60 mt-1">Informasi akun dan pembaruan password Anda.</p>
         </div>
 
-        {{-- Success Alert --}}
-        @if (session('success'))
-        <div class="alert alert-success mb-5 rounded-xl shadow-sm">
-            <i class="fas fa-check-circle"></i>
-            <span>{{ session('success') }}</span>
+        {{-- Profile Info Card --}}
+        @php $authUser = auth()->user(); @endphp
+        <div class="card bg-base-100 shadow-md rounded-2xl mb-6 border border-base-200">
+            <div class="card-body p-6">
+                <div class="flex items-center gap-4">
+                    <div class="w-12 h-12 rounded-full bg-primary text-primary-content flex items-center justify-center text-lg font-bold">
+                        {{ strtoupper(substr($authUser->nama ?? 'U', 0, 1)) }}
+                    </div>
+                    <div class="flex-1 min-w-0">
+                        <h2 class="font-bold text-base text-base-content truncate">{{ $authUser->nama ?? '-' }}</h2>
+                        <p class="text-sm text-base-content/60 truncate">{{ $authUser->email ?? '-' }}</p>
+                    </div>
+                    <span class="badge badge-primary uppercase text-xs font-bold">{{ $authUser->role ?? '-' }}</span>
+                </div>
+                @if($authUser->role === 'pasien' && $authUser->no_rm)
+                <div class="mt-3 pt-3 border-t border-base-200 text-xs text-base-content/60">
+                    No. Rekam Medis: <span class="font-semibold text-base-content">{{ $authUser->no_rm }}</span>
+                </div>
+                @elseif($authUser->role === 'dokter' && $authUser->poli)
+                <div class="mt-3 pt-3 border-t border-base-200 text-xs text-base-content/60">
+                    Poli: <span class="font-semibold text-base-content">{{ $authUser->poli->nama_poli }}</span>
+                </div>
+                @endif
+            </div>
         </div>
-        @endif
 
         {{-- Form Card --}}
         <div class="card bg-base-100 shadow-xl rounded-2xl">

@@ -2,13 +2,17 @@
 
     <div class="flex items-center justify-between mb-6">
         <h2 class="text-2xl font-bold text-slate-800">Daftar Periksa Pasien</h2>
+        <div class="flex items-center gap-2">
+            <a href="{{ route('export.periksa-pasien') }}" class="inline-flex items-center gap-2 px-4 py-2.5 bg-green-600 hover:bg-green-700 text-white rounded-xl text-sm font-semibold transition">
+                <i class="fas fa-file-excel text-sm"></i>
+                Export Excel
+            </a>
+            <a href="{{ route('export.periksa-pasien.pdf') }}" class="inline-flex items-center gap-2 px-4 py-2.5 bg-red-600 hover:bg-red-700 text-white rounded-xl text-sm font-semibold transition">
+                <i class="fas fa-file-pdf text-sm"></i>
+                Export PDF
+            </a>
+        </div>
     </div>
-
-    @if(session('success'))
-    <div class="alert alert-success mb-4 rounded-xl shadow-sm">
-        <span>{{ session('success') }}</span>
-    </div>
-    @endif
 
     <div class="card bg-base-100 shadow-md rounded-2xl border border-slate-200">
         <div class="card-body p-0 overflow-x-auto">

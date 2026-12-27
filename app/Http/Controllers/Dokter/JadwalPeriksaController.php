@@ -26,6 +26,7 @@ class JadwalPeriksaController extends Controller
             'hari'        => 'required|string|max:50',
             'jam_mulai'   => 'required',
             'jam_selesai' => 'required|after:jam_mulai',
+            'status'      => 'nullable|in:aktif,tidak aktif',
         ]);
 
         JadwalPeriksa::create([
@@ -33,6 +34,7 @@ class JadwalPeriksaController extends Controller
             'hari'        => $request->hari,
             'jam_mulai'   => $request->jam_mulai,
             'jam_selesai' => $request->jam_selesai,
+            'status'      => $request->status ?? 'aktif',
         ]);
 
         return redirect()->route('jadwal-periksa.index')
@@ -59,12 +61,14 @@ class JadwalPeriksaController extends Controller
             'hari'        => 'required|string|max:50',
             'jam_mulai'   => 'required',
             'jam_selesai' => 'required|after:jam_mulai',
+            'status'      => 'nullable|in:aktif,tidak aktif',
         ]);
 
         $jadwal_periksa->update([
             'hari'        => $request->hari,
             'jam_mulai'   => $request->jam_mulai,
             'jam_selesai' => $request->jam_selesai,
+            'status'      => $request->status ?? 'aktif',
         ]);
 
         return redirect()->route('jadwal-periksa.index')

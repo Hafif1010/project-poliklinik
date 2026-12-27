@@ -15,7 +15,11 @@ class PoliController extends Controller
     {
         $user = Auth::user();
         $polis = Poli::all();
-        $jadwal = JadwalPeriksa::with('dokter', 'dokter.poli')->get();
+        $jadwal = JadwalPeriksa::with('dokter.poli')
+            ->where(function ($query) {
+                $query->where('status', 'aktif')->orWhereNull('status');
+            })
+            ->get();
 
         return view('pasien.daftar', [
             'user' => $user,
@@ -27,24 +31,33 @@ class PoliController extends Controller
     public function submit(Request $request)
     {
         $request->validate([
-            'id_poli' => 'required|exists:poli,id',
+            'id_poli'   => 'required|exists:poli,id',
             'id_jadwal' => 'required|exists:jadwal_periksa,id',
-            'keluhan' => 'nullable|string',
-            'id_pasien' => 'required|exists:users,id',
+            'keluhan'   => 'required|string',
+        ], [
+            'id_poli.required'   => 'Poli wajib dipilih.',
+            'id_jadwal.required' => 'Jadwal periksa wajib dipilih.',
+            'keluhan.required'   => 'Keluhan wajib diisi.',
         ]);
+
+        $jadwal = JadwalPeriksa::with('dokter')->findOrFail($request->id_jadwal);
+        if ((int) ($jadwal->dokter?->id_poli) !== (int) $request->id_poli) {
+            return back()
+                ->withInput()
+                ->withErrors(['id_jadwal' => 'Jadwal yang dipilih tidak sesuai dengan poli.']);
+        }
 
         $jumlahSudahDaftar = DaftarPoli::where('id_jadwal', $request->id_jadwal)->count();
 
         DaftarPoli::create([
-            'id_pasien' => $request->id_pasien,
+            'id_pasien' => Auth::id(),
             'id_jadwal' => $request->id_jadwal,
             'keluhan' => $request->keluhan,
             'no_antrian' => $jumlahSudahDaftar + 1,
         ]);
 
         return redirect()
-            ->back()
-            ->with('message', 'Berhasil Mendaftar ke Poli')
-            ->with('type', 'success');
+            ->route('pasien.riwayat.index')
+            ->with('success', 'Berhasil mendaftar ke Poli! Nomor antrian Anda: ' . ($jumlahSudahDaftar + 1));
     }
 }

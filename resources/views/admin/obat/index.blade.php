@@ -6,17 +6,15 @@
                 <i class="fas fa-file-excel text-sm"></i>
                 Export Excel
             </a>
+            <a href="{{ route('export.obat.pdf') }}" class="inline-flex items-center gap-2 px-4 py-2.5 bg-red-600 hover:bg-red-700 text-white rounded-xl text-sm font-semibold transition">
+                <i class="fas fa-file-pdf text-sm"></i>
+                Export PDF
+            </a>
             <a href="{{ route('obat.create') }}" class="btn bg-[#2d4499] text-white border-none rounded-lg px-5">
                 <i class="fas fa-plus"></i> Tambah Obat
             </a>
         </div>
     </div>
-
-    @if(session('success'))
-    <div class="alert alert-success mb-4 rounded-xl shadow-sm">
-        <span>{{ session('success') }}</span>
-    </div>
-    @endif
 
     <div class="card bg-base-100 shadow-md rounded-2 border">
         <div class="card-body p-0 overflow-x-auto">
@@ -25,6 +23,7 @@
                     <tr>
                         <th class="px-6 py-4">Nama Obat</th>
                         <th class="px-6 py-4">Kemasan</th>
+                        <th class="px-6 py-4">Stok</th>
                         <th class="px-6 py-4">Harga</th>
                         <th class="px-6 py-4 text-right">Aksi</th>
                     </tr>
@@ -34,6 +33,12 @@
                     <tr>
                         <td class="px-6 py-4 font-semibold text-slate-800">{{ $o->nama_obat }}</td>
                         <td class="px-6 py-4 text-slate-500">{{ $o->kemasan }}</td>
+                        <td class="px-6 py-4">
+                            @php $stok = $o->stok ?? 0; @endphp
+                            <span class="px-2.5 py-1 rounded-full text-xs font-semibold {{ $stok <= 0 ? 'bg-red-100 text-red-700' : ($stok <= 5 ? 'bg-amber-100 text-amber-700' : 'bg-emerald-100 text-emerald-700') }}">
+                                {{ $stok }}
+                            </span>
+                        </td>
                         <td class="px-6 py-4 text-slate-500">Rp {{ number_format($o->harga, 0, ',', '.') }}</td>
                         <td class="px-6 py-4 text-right">
                             <div class="flex justify-end gap-2">
@@ -46,7 +51,7 @@
                         </td>
                     </tr>
                     @empty
-                    <tr><td colspan="4" class="text-center py-8 text-slate-400">Belum ada data obat</td></tr>
+                    <tr><td colspan="5" class="text-center py-8 text-slate-400">Belum ada data obat</td></tr>
                     @endforelse
                 </tbody>
             </table>

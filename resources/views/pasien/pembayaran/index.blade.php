@@ -3,9 +3,21 @@
     <div class="max-w-5xl mx-auto">
 
         {{-- Page Header --}}
-        <div class="mb-6">
-            <h1 class="text-2xl font-bold text-base-content">Pembayaran</h1>
-            <p class="text-sm text-base-content/60 mt-1">Daftar tagihan dari hasil pemeriksaan Anda.</p>
+        <div class="flex items-center justify-between mb-6">
+            <div>
+                <h1 class="text-2xl font-bold text-base-content">Pembayaran</h1>
+                <p class="text-sm text-base-content/60 mt-1">Daftar tagihan dari hasil pemeriksaan Anda.</p>
+            </div>
+            <div class="flex items-center gap-2">
+                <a href="{{ route('pasien.export.pembayaran') }}" class="inline-flex items-center gap-2 px-4 py-2.5 bg-green-600 hover:bg-green-700 text-white rounded-xl text-sm font-semibold transition">
+                    <i class="fas fa-file-excel text-sm"></i>
+                    Export Excel
+                </a>
+                <a href="{{ route('pasien.export.pembayaran.pdf') }}" class="inline-flex items-center gap-2 px-4 py-2.5 bg-red-600 hover:bg-red-700 text-white rounded-xl text-sm font-semibold transition">
+                    <i class="fas fa-file-pdf text-sm"></i>
+                    Export PDF
+                </a>
+            </div>
         </div>
 
         @if($tagihans->isEmpty())

@@ -11,6 +11,10 @@
                 <i class="fas fa-file-excel text-sm"></i>
                 Export Excel
             </a>
+            <a href="{{ route('export.pasien.pdf') }}" class="inline-flex items-center gap-2 px-4 py-2.5 bg-red-600 hover:bg-red-700 text-white rounded-xl text-sm font-semibold transition">
+                <i class="fas fa-file-pdf text-sm"></i>
+                Export PDF
+            </a>
             <a href="{{ route('pasien.create') }}" class="inline-flex items-center gap-2 px-5 py-2.5
                       bg-primary hover:bg-primary/90
                       text-white text-sm font-semibold
@@ -20,6 +24,13 @@
             </a>
         </div>
     </div>
+
+    @if(session('message'))
+    <div class="alert {{ session('type') === 'error' ? 'alert-error' : 'alert-success' }} mb-4 rounded-xl shadow-sm">
+        <i class="fas {{ session('type') === 'error' ? 'fa-circle-xmark' : 'fa-check-circle' }}"></i>
+        <span>{{ session('message') }}</span>
+    </div>
+    @endif
 
     {{-- Card --}}
     <div class="card bg-base-100 shadow-md rounded-2 border">
@@ -31,6 +42,7 @@
                     {{-- Table Head --}}
                     <thead class="bg-slate-50 text-slate-500 uppercase text-xs tracking-wider">
                         <tr>
+                            <th class="px-6 py-4">No. RM</th>
                             <th class="px-6 py-4">Nama Pasien</th>
                             <th class="px-6 py-4">Email</th>
                             <th class="px-6 py-4">No. KTP</th>
@@ -44,6 +56,10 @@
                     <tbody class="text-sm text-slate-700">
                         @forelse($pasiens as $pasien)
                         <tr class="border-t border-slate-100 hover:bg-slate-50 transition">
+
+                            <td class="px-6 py-4 font-mono text-xs text-slate-600">
+                                {{ $pasien->no_rm ?? '-' }}
+                            </td>
 
                             <td class="px-6 py-4 font-semibold text-slate-800">
                                 {{ $pasien->nama }}
@@ -98,7 +114,7 @@
                         </tr>
                         @empty
                         <tr>
-                            <td colspan="6" class="text-center py-12 text-slate-400">
+                            <td colspan="7" class="text-center py-12 text-slate-400">
                                 <i class="fas fa-inbox text-3xl mb-3 block"></i>
                                 Belum ada data pasien
                             </td>

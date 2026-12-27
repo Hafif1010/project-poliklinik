@@ -54,4 +54,4 @@ class AdminPoliController extends Controller
         $poli->delete();
         return redirect()->route('polis.index')->with('success', 'Polis Berhasil di hapus !');
     }
-}
+}   

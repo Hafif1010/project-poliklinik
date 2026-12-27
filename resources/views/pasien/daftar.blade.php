@@ -10,30 +10,15 @@
                 </h2>
             </div>
 
-            {{-- Alert Notifikasi --}}
-            @if(session('success'))
-            <div class="alert alert-success mb-4 rounded-xl shadow-sm text-sm">
-                <span>{{ session('success') }}</span>
-            </div>
-            @endif
-
-            @if(session('error'))
-            <div class="alert alert-error mb-4 rounded-xl shadow-sm text-sm">
-                <span>{{ session('error') }}</span>
-            </div>
-            @endif
-
             <form action="{{ route('pasien.daftar.submit') }}" method="POST">
                 @csrf
-
-                <input type="hidden" name="id_pasien" value="{{ $user->id }}">
 
                 <div class="space-y-4">
                     {{-- Nomor Rekam Medis (Disabled/Read-only) --}}
                     <div class="form-control">
                         <label class="label font-semibold text-xs text-slate-600">Nomor Rekam Medis</label>
                         <input type="text" 
-                               value="{{ $user->no_rm ?? '202603-005' }}" 
+                               value="{{ $user->no_rm ?? '-' }}" 
                                class="input input-bordered w-full rounded-lg bg-slate-100 text-slate-500 cursor-not-allowed text-sm" 
                                disabled />
                     </div>
@@ -41,10 +26,12 @@
                     {{-- Pilih Poli --}}
                     <div class="form-control">
                         <label class="label font-semibold text-xs text-slate-600">Pilih Poli</label>
-                        <select name="id_poli" class="select select-bordered w-full rounded-lg text-sm" required>
-                            <option value="" disabled selected>-- Pilih Poli --</option>
+                        <select name="id_poli" id="selectPoli" class="select select-bordered w-full rounded-lg text-sm" required>
+                            <option value="" disabled {{ old('id_poli') ? '' : 'selected' }}>-- Pilih Poli --</option>
                             @foreach($polis as $poli)
-                                <option value="{{ $poli->id }}">{{ $poli->nama_poli }}</option>
+                                <option value="{{ $poli->id }}" {{ (string) old('id_poli') === (string) $poli->id ? 'selected' : '' }}>
+                                    {{ $poli->nama_poli }}
+                                </option>
                             @endforeach
                         </select>
                         @error('id_poli') <span class="text-red-500 text-xs mt-1">{{ $message }}</span> @enderror
@@ -53,11 +40,13 @@
                     {{-- Pilih Jadwal Periksa --}}
                     <div class="form-control">
                         <label class="label font-semibold text-xs text-slate-600">Pilih Jadwal Periksa</label>
-                        <select name="id_jadwal" class="select select-bordered w-full rounded-lg text-sm" required>
-                            <option value="" disabled selected>-- Pilih Jadwal --</option>
+                        <select name="id_jadwal" id="selectJadwal" class="select select-bordered w-full rounded-lg text-sm" required>
+                            <option value="" disabled {{ old('id_jadwal') ? '' : 'selected' }}>-- Pilih Jadwal --</option>
                             @foreach($jadwals as $jadwal)
-                                <option value="{{ $jadwal->id }}">
-                                    {{ $jadwal->dokter->nama ?? $jadwal->dokter->name }} - {{ $jadwal->hari }} ({{ $jadwal->jam_mulai }} - {{ $jadwal->jam_selesai }})
+                                <option value="{{ $jadwal->id }}"
+                                        data-poli="{{ $jadwal->dokter->id_poli ?? '' }}"
+                                        {{ (string) old('id_jadwal') === (string) $jadwal->id ? 'selected' : '' }}>
+                                    {{ $jadwal->dokter->nama ?? '-' }} ({{ $jadwal->dokter->poli->nama_poli ?? '-' }}) - {{ $jadwal->hari }} ({{ $jadwal->jam_mulai }} - {{ $jadwal->jam_selesai }})
                                 </option>
                             @endforeach
                         </select>
@@ -70,7 +59,7 @@
                         <textarea name="keluhan" 
                                   class="textarea textarea-bordered w-full rounded-lg text-sm" 
                                   rows="3" 
-                                  placeholder="Tulis keluhan anda..."></textarea>
+                                  placeholder="Tulis keluhan anda..." required>{{ old('keluhan') }}</textarea>
                         @error('keluhan') <span class="text-red-500 text-xs mt-1">{{ $message }}</span> @enderror
                     </div>
                 </div>
@@ -84,5 +73,30 @@
 
         </div>
     </div>
+
+    @push('scripts')
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const poliSelect = document.getElementById('selectPoli');
+            const jadwalSelect = document.getElementById('selectJadwal');
+            const allOptions = Array.from(jadwalSelect.querySelectorAll('option[data-poli]'));
+
+            function filterJadwal(resetSelection) {
+                const selectedPoli = poliSelect.value;
+                allOptions.forEach(opt => {
+                    const match = !selectedPoli || opt.dataset.poli === selectedPoli;
+                    opt.hidden = !match;
+                    opt.disabled = !match;
+                });
+                if (resetSelection) {
+                    jadwalSelect.value = '';
+                }
+            }
+
+            poliSelect.addEventListener('change', () => filterJadwal(true));
+            filterJadwal(false);
+        });
+    </script>
+    @endpush
 
 </x-layouts.app>

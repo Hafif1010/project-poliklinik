@@ -11,9 +11,15 @@
         </div>
 
         {{-- Page Header --}}
-        <div class="mb-6">
-            <h1 class="text-2xl font-bold text-base-content">Detail Pemeriksaan</h1>
-            <p class="text-sm text-base-content/60 mt-1">Hasil pemeriksaan dan resep obat dari dokter.</p>
+        <div class="flex items-center justify-between mb-6">
+            <div>
+                <h1 class="text-2xl font-bold text-base-content">Detail Pemeriksaan</h1>
+                <p class="text-sm text-base-content/60 mt-1">Hasil pemeriksaan dan resep obat dari dokter.</p>
+            </div>
+            <a href="{{ route('pasien.export.riwayat.detail.pdf', $daftarPoli->id) }}" class="inline-flex items-center gap-2 px-4 py-2.5 bg-red-600 hover:bg-red-700 text-white rounded-xl text-sm font-semibold transition">
+                <i class="fas fa-file-pdf text-sm"></i>
+                Export PDF
+            </a>
         </div>
 
         @php

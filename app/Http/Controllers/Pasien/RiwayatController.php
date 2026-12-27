@@ -21,6 +21,7 @@ class RiwayatController extends Controller
             ])
             ->where('id_pasien', Auth::id())
             ->latest()                         // urut dari terbaru
+            ->orderByDesc('id')
             ->get();
 
         return view('pasien.riwayat.index', compact('daftarPolis'));

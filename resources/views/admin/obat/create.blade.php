@@ -20,8 +20,13 @@
                 </div>
                 <div>
                     <label class="label font-semibold">Harga</label>
-                    <input type="number" name="harga" value="{{ old('harga') }}" class="input input-bordered w-full" />
+                    <input type="number" name="harga" value="{{ old('harga') }}" min="0" class="input input-bordered w-full" required />
                     @error('harga') <span class="text-red-500 text-xs">{{ $message }}</span> @enderror
+                </div>
+                <div>
+                    <label class="label font-semibold">Stok</label>
+                    <input type="number" name="stok" value="{{ old('stok', 0) }}" min="0" class="input input-bordered w-full" required />
+                    @error('stok') <span class="text-red-500 text-xs">{{ $message }}</span> @enderror
                 </div>
             </div>
             <button type="submit" class="btn bg-[#2d4499] text-white mt-6">Simpan</button>

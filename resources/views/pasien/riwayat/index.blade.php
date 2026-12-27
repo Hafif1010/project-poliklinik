@@ -3,9 +3,21 @@
     <div class="max-w-5xl mx-auto">
 
         {{-- Page Header --}}
-        <div class="mb-6">
-            <h1 class="text-2xl font-bold text-base-content">Riwayat Pendaftaran Poli</h1>
-            <p class="text-sm text-base-content/60 mt-1">Daftar semua pendaftaran poli Anda, diurutkan dari yang terbaru.</p>
+        <div class="flex items-center justify-between mb-6">
+            <div>
+                <h1 class="text-2xl font-bold text-base-content">Riwayat Pendaftaran Poli</h1>
+                <p class="text-sm text-base-content/60 mt-1">Daftar semua pendaftaran poli Anda, diurutkan dari yang terbaru.</p>
+            </div>
+            <div class="flex items-center gap-2">
+                <a href="{{ route('pasien.export.riwayat') }}" class="inline-flex items-center gap-2 px-4 py-2.5 bg-green-600 hover:bg-green-700 text-white rounded-xl text-sm font-semibold transition">
+                    <i class="fas fa-file-excel text-sm"></i>
+                    Export Excel
+                </a>
+                <a href="{{ route('pasien.export.riwayat.pdf') }}" class="inline-flex items-center gap-2 px-4 py-2.5 bg-red-600 hover:bg-red-700 text-white rounded-xl text-sm font-semibold transition">
+                    <i class="fas fa-file-pdf text-sm"></i>
+                    Export PDF
+                </a>
+            </div>
         </div>
 
         @if($daftarPolis->isEmpty())
@@ -81,6 +93,9 @@
                                         </div>
                                         <div class="text-xs text-base-content/50">
                                             {{ $jadwal->jam_mulai ?? '' }} - {{ $jadwal->jam_selesai ?? '' }}
+                                        </div>
+                                        <div class="text-[11px] text-base-content/40 mt-0.5">
+                                            Daftar: {{ $daftar->created_at?->translatedFormat('d M Y') ?? '-' }}
                                         </div>
                                     </td>
 
