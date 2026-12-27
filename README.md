@@ -1,66 +1,121 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Sistem Informasi Poliklinik
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Aplikasi web **Sistem Informasi Manajemen Poliklinik** berbasis Laravel 10 dengan pembagian akses multi-role (**Admin**, **Dokter**, dan **Pasien**). Aplikasi ini mencakup manajemen poli, dokter, pasien, obat beserta pengelolaan stok, jadwal periksa, pendaftaran poli, antrian real-time, pemeriksaan & resep dokter, pembayaran, notifikasi, manajemen profil/ganti password, serta ekspor data ke format **Excel** dan **PDF** di seluruh role.
 
-## About Laravel
+---
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## Teknologi yang Digunakan
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+- **Backend:** PHP `^8.1`, Laravel `^10.10`
+- **Database:** MySQL
+- **Frontend:** Blade, Tailwind CSS `^4.3`, DaisyUI `^5.7`, Vite `^5.0`
+- **Export Data:**
+  - [Maatwebsite Laravel Excel](https://docs.laravel-excel.com/) (`maatwebsite/excel ^3.1`)
+  - [Laravel DomPDF](https://github.com/barryvdh/laravel-dompdf) (`barryvdh/laravel-dompdf`)
+- **Testing:** PHPUnit `^10.1`
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+---
 
-## Learning Laravel
+## Fitur Aplikasi Berdasarkan Role
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+### 1. Role Admin
+- **Dashboard Admin**
+- **Manajemen Poli:** CRUD data poli + Export Excel & PDF.
+- **Manajemen Dokter:** CRUD data dokter beserta relasi poli + Export Excel & PDF.
+- **Manajemen Pasien:** CRUD data pasien dengan pembuatan Nomor Rekam Medis (`no_rm`) otomatis + Export Excel & PDF.
+- **Manajemen Obat:** CRUD data obat termasuk pengelolaan kolom **stok** dan **harga** + Export Excel & PDF.
+- **Verifikasi Pembayaran:** Meninjau bukti pembayaran yang diunggah pasien dan mengonfirmasi status pembayaran menjadi `lunas` (mengirim notifikasi ke pasien) + Export Excel & PDF.
 
-You may also try the [Laravel Bootcamp](https://bootcamp.laravel.com), where you will be guided through building a modern Laravel application from scratch.
+### 2. Role Dokter
+- **Dashboard Dokter**
+- **Jadwal Periksa:** CRUD jadwal praktik dokter lengkap dengan status (`aktif` / `tidak aktif`) + Export Excel & PDF.
+- **Daftar Periksa Pasien:**
+  - Melihat daftar antrian pasien yang mendaftar + Export Excel & PDF.
+  - Melakukan pemeriksaan, mencatat diagnosis, dan meresepkan obat.
+  - Validasi stok obat (menolak obat yang habis) serta otomatis mengurangi stok obat di dalam transaksi database dan memperbarui nomor antrian yang sedang dipanggil.
+- **Riwayat Pasien:** Melihat daftar & detail pemeriksaan pasien yang pernah ditangani + Export Excel & PDF (daftar riwayat maupun detail hasil pemeriksaan).
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+### 3. Role Pasien
+- **Dashboard Pasien:** Menampilkan **Antrian Saya Hari Ini** dan **Antrian Semua Poli (Real-Time)** melalui polling API.
+- **Pendaftaran Poli:** Memilih poli dan jadwal aktif yang sesuai, mengisi keluhan, serta mendapatkan nomor antrian otomatis.
+- **Riwayat Pendaftaran Poli:**
+  - Menampilkan semua pendaftaran pasien yang login diurutkan dari yang terbaru (poli, dokter, jadwal, tanggal daftar, nomor antrian, status pemeriksaan).
+  - Halaman **Detail** untuk pendaftaran yang sudah diperiksa (catatan dokter, daftar obat, total biaya).
+  - Export Excel & PDF riwayat pendaftaran serta Export PDF detail hasil pemeriksaan.
+- **Pembayaran:** Melihat daftar tagihan, mengunggah bukti pembayaran, serta Export Excel & PDF tagihan.
 
-## Laravel Sponsors
+### 4. Fitur Umum (Admin, Dokter, Pasien)
+- **Profile & Ganti Password (`/profile`):** Menampilkan informasi profil pengguna dan form ganti password (password lama, password baru, konfirmasi password baru) dengan pesan sukses dan pesan validasi per kolom.
+- **Notifikasi (`/notifikasi`):** Pemberitahuan status pemeriksaan, unggahan bukti bayar, dan verifikasi pembayaran dengan fitur tandai dibaca.
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+---
 
-### Premium Partners
+## Struktur Database Utama
 
-- **[Vehikl](https://vehikl.com/)**
-- **[Tighten Co.](https://tighten.co)**
-- **[WebReinvent](https://webreinvent.com/)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel/)**
-- **[Cyber-Duck](https://cyber-duck.co.uk)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Jump24](https://jump24.co.uk)**
-- **[Redberry](https://redberry.international/laravel/)**
-- **[Active Logic](https://activelogic.com)**
-- **[byte5](https://byte5.de)**
-- **[OP.GG](https://op.gg)**
+- `users`: Data akun pengguna (`admin`, `dokter`, `pasien`), relasi `id_poli` untuk dokter, serta `no_rm` untuk pasien.
+- `poli`: Data poliklinik.
+- `jadwal_periksa`: Jadwal praktik dokter (`hari`, `jam_mulai`, `jam_selesai`, `status`).
+- `daftar_poli`: Pendaftaran pasien ke jadwal periksa (`keluhan`, `no_antrian`).
+- `periksa`: Hasil pemeriksaan (`tgl_periksa`, `catatan`, `biaya_periksa`, `bukti_pembayaran`, `status_pembayaran`).
+- `detail_periksa`: Relasi obat yang diresepkan pada setiap pemeriksaan.
+- `obat`: Data obat (`nama_obat`, `kemasan`, `harga`, `stok`).
+- `antrian_poli`: Status nomor antrian yang sedang dipanggil per poli.
+- `notifications`: Tabel notifikasi Laravel.
 
-## Contributing
+---
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+## Cara Instalasi & Menjalankan Proyek
 
-## Code of Conduct
+1. **Clone repository**
+   ```bash
+   git clone https://github.com/Hafif1010/project-poliklinik.git
+   cd project-poliklinik
+   ```
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+2. **Install dependensi PHP & Node.js**
+   ```bash
+   composer install
+   npm install
+   ```
 
-## Security Vulnerabilities
+3. **Konfigurasi Environment**
+   ```bash
+   cp .env.example .env
+   php artisan key:generate
+   ```
+   Sesuaikan konfigurasi database pada file `.env` (contoh: `DB_DATABASE=poliklinik_db`), dan pastikan database tersebut sudah dibuat di MySQL.
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+4. **Jalankan Migrasi, Seeder, & Storage Link**
+   ```bash
+   php artisan migrate
+   php artisan db:seed
+   php artisan storage:link
+   ```
 
-## License
+5. **Build Aset Frontend & Jalankan Server**
+   ```bash
+   npm run build
+   php artisan serve
+   ```
+   *(Opsional untuk mode development frontend: jalankan `npm run dev` pada terminal terpisah.)*
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+---
+
+## Akun Default (Seeder)
+
+Seeder bawaan ([UserSeeder.php](database/seeders/UserSeeder.php)) menyediakan akun berikut untuk pengujian awal:
+
+| Role | Email | Password |
+| :--- | :--- | :--- |
+| Admin | `admin@gmail.com` | `admin` |
+| Dokter | `dokter@gmail.com` | `dokter` |
+| Pasien | `pasien@gmail.com` | `pasien` |
+
+---
+
+## Pengujian
+
+Jalankan test suite dengan perintah:
+```bash
+php artisan test
+```
